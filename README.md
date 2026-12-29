@@ -1,78 +1,55 @@
-<<<<<<< HEAD
-# MacOS-Portfolio
-MacOS style portfolio 
-=======
-# React + TypeScript + Vite
+# macOS-style portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The portfolio of Rishit Asthana, built as a macOS desktop in the browser. On a phone it becomes an iPhone home screen.
 
-Currently, two official plugins are available:
+![The desktop, with widgets, the dock and the About Me window](docs/desktop.jpg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's inside
 
-## React Compiler
+- **A working desktop.** Windows drag, resize, minimize and go full screen. There is a dock, menu bar, Spotlight search (Ctrl or Cmd + K), Launchpad, Control Center, wallpapers, and light and dark modes.
+- **Projects as App Store pages.** Each one is a case study: the problem, what was built, the hardest part and the result.
+- **Recruiter view.** Add `#recruiter` to the address for everything on one page. It can be shared as a link and prints cleanly.
+- **Eighteen apps**, including Resume, Notes, Mail with a contact form, Terminal, Messages, Music, Maps, Weather and Games (Snake and Minesweeper).
+- **Live data.** GitHub repositories, GitHub contributions and the local weather load while you browse.
+- **A few secrets.** The Terminal knows more commands than `help` admits.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Recruiter view | Case study | Phone |
+| --- | --- | --- |
+| ![Recruiter view](docs/recruiter.jpg) | ![EchoTag case study](docs/case-study.jpg) | <img src="docs/phone.jpg" alt="Phone home screen" width="200"> |
 
-## Expanding the ESLint configuration
+## Built with
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+React 19, TypeScript, Vite, Tailwind CSS 4, Zustand and GSAP.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Run it
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/rishitasthana/MacOS-Portfolio.git
+cd MacOS-Portfolio
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run build` writes the finished site to `dist/`, ready for any static host. Run `npm install` again whenever `package.json` changes.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Change the content
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
->>>>>>> 20b9ecd (Initial commit)
+| To change | Edit |
+| --- | --- |
+| Name, links, skills, experience, projects | `src/data/portfolio.ts` |
+| Resume | `public/Rishit_Asthana_Resume.pdf` |
+| Screenshots and demo videos | Drop files into `src/assets/projects/<project>/` |
+| Where contact messages go | `contactEndpoint` in `src/data/portfolio.ts` |
+| Which apps exist and which sit in the dock | `src/data/apps.ts` and `src/apps/AppView.tsx` |
+| Wallpapers | `src/assets/wallpapers/` and `src/data/wallpapers.ts` |
+| Icons | `src/components/AppIcon.tsx` |
+| Project artwork | `src/apps/ProjectArt.tsx` and `src/data/hero.ts` |
+
+## Outside services
+
+- **Contact form:** [FormSubmit](https://formsubmit.co) delivers the messages. The first message triggers an activation email. Click its link once, and messages arrive from then on. The site must run from a web address, not a file.
+- **Repositories:** the public GitHub API.
+- **Contributions:** [github-contributions-api](https://github.com/grubersjoe/github-contributions-api), a public mirror of the GitHub profile graph. The widget hides if it can't be reached.
+- **Weather and maps:** Open-Meteo and OpenStreetMap.

@@ -1,0 +1,99 @@
+.window-frame {
+  position: fixed;
+  overflow: hidden;
+  background: var(--frame);
+  backdrop-filter: blur(44px) saturate(190%);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.3),
+    0 14px 36px rgb(4 6 30 / 0.28);
+  transition: box-shadow 0.2s;
+}
+
+.window-frame.is-active {
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.38),
+    0 32px 80px rgb(4 6 30 / 0.52);
+}
+
+/* A bright hairline on the inside edge, above the content */
+.window-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.75px var(--rim);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.traffic-lights {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  gap: 9px;
+}
+
+.traffic-light {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgb(0 0 0 / 0.6);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.18),
+    inset 0 1.5px 1.5px rgb(255 255 255 / 0.45);
+}
+
+/* Bigger hit area than the visible dot */
+.traffic-light::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4.5px;
+}
+
+.traffic-light svg {
+  opacity: 0;
+}
+.traffic-lights:hover svg,
+.traffic-light:focus-visible svg {
+  opacity: 1;
+}
+
+.tl-close { background: #ff5f57; }
+.tl-minimize { background: #febc2e; }
+.tl-maximize { background: #28c840; }
+.window-frame:not(.is-active) .traffic-lights:not(:hover) .traffic-light {
+  background: color-mix(in oklab, var(--dim) 45%, transparent);
+}
+
+.window-content {
+  height: 100%;
+  min-height: 0;
+  container-type: inline-size;
+  position: relative;
+}
+.on-phone .window-content {
+  height: auto;
+  flex: 1;
+}
+
+.resize-handle {
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+}
+
+@keyframes app-in {
+  from { transform: scale(0.15); opacity: 0; border-radius: 80px; }
+}
+@keyframes app-out {
+  to { transform: scale(0.15); opacity: 0; border-radius: 80px; }
+}
+.app-open { animation: app-in 0.34s cubic-bezier(0.22, 0.9, 0.24, 1); overflow: hidden; }
+.app-close { animation: app-out 0.22s ease-in forwards; overflow: hidden; }
