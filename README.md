@@ -2,6 +2,8 @@
 
 The portfolio of Rishit Asthana, built as a macOS desktop in the browser. On a phone it becomes an iPhone home screen.
 
+**[See it live](https://macos-portfolio-xi-one.vercel.app/)**, or go straight to the [recruiter view](https://macos-portfolio-xi-one.vercel.app/#recruiter).
+
 ![The desktop, with widgets, the dock and the About Me window](docs/desktop.jpg)
 
 ## What's inside
